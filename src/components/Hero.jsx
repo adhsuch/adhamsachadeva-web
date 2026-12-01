@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { profile } from '../data.js'
+import { profile, cv } from '../data.js'
 import { Terminal } from './icons.jsx'
 
 export default function Hero() {
@@ -31,6 +31,9 @@ export default function Hero() {
             </a>
             <a href="#projects" className="btn btn--ghost">
               View projects
+            </a>
+            <a href={cv} download className="btn btn--ghost">
+              Download CV
             </a>
           </div>
         </div>

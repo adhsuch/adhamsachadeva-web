@@ -10,6 +10,8 @@ export const profile = {
   photo: './profile.jpg',
 }
 
+export const cv = './Adham_Sachadeva_Purwadi_CV.pdf'
+
 export const about = [
   "I'm Adham Sachadeva Purwadi, an Information Systems & Technology student at Institut Teknologi Bandung. I enjoy building useful software — from algorithms and desktop apps to web platforms.",
   'Beyond coding, I am active in campus organizations and love learning new things — especially applying AI and prompt engineering to solve real problems.',
@@ -18,15 +20,15 @@ export const about = [
 export const skills = [
   {
     category: 'Languages',
-    items: ['C', 'Java', 'Python'],
+    items: ['C', 'Java', 'Python', 'TypeScript'],
   },
   {
     category: 'Frameworks & Libraries',
-    items: ['React', 'JavaFX', 'FastAPI', 'NumPy', 'pandas', 'Matplotlib'],
+    items: ['React', 'Node.js', 'Express.js', 'JavaFX', 'FastAPI', 'NumPy', 'pandas', 'Matplotlib'],
   },
   {
     category: 'Databases',
-    items: ['MySQL', 'PostgreSQL'],
+    items: ['MySQL', 'PostgreSQL', 'Prisma'],
   },
   {
     category: 'AI',
@@ -60,25 +62,32 @@ export const education = [
 
 export const projects = [
   {
-    name: 'For Deeper',
+    name: 'LangkahBelajar',
     description:
-      'A simple browser-style program written in C, built to carry the interactive narrative of our Algorithm & Programming 1 major project.',
-    tags: ['C', 'Makefile'],
-    link: 'https://github.com/adhsuch/Tubes-Algoritma-Pemrograman-1-2026',
+      'A stepwise learning companion for elementary school children with ADHD, dyslexia, and autism. Children practice reading, writing, and counting while a parent or teacher sets targets and reviews progress. Built with a React + TypeScript frontend, Express API, and PostgreSQL, deployed with Docker behind Nginx.',
+    tags: ['TypeScript', 'React', 'Express', 'PostgreSQL', 'Docker'],
+    link: 'https://github.com/adhsuch/LangkahBelajar',
   },
   {
     name: 'CIVITASK',
     description:
-      'A freelance platform built specifically for students, connecting task posters with students offering their services.',
-    tags: ['Web', 'FastAPI', 'Platform'],
-    link: 'https://github.com/andreas916/tubes-tekplat-CIVITASK',
+      'A task marketplace for university students: post tasks, bid, hire freelancers, and leave reviews. Includes real-time updates with Socket.IO, JWT auth with email verification and password reset, and a rating system, backed by Prisma and PostgreSQL.',
+    tags: ['React', 'Express', 'Prisma', 'PostgreSQL', 'Socket.IO'],
+    link: 'https://github.com/adhsuch/civitask-marketplace',
+  },
+  {
+    name: 'Ship Deck Vehicle Placement',
+    description:
+      'An AI search project that places vehicles on a ship deck to maximize shipping fees under deck-boundary, overlap, and weight constraints. I implemented Simulated Annealing and ran the Hill Climbing / Simulated Annealing experiments.',
+    tags: ['Python', 'Simulated Annealing', 'Hill Climbing'],
+    link: 'https://github.com/adhsuch/ship-loading-hc-sa-ga',
   },
   {
     name: 'Nasi Bergizi Pajak',
     description:
       'A JavaFX desktop app that helps families plan healthier, more budget-friendly meals — family profiles, food budgeting, kitchen inventory, and weekly menus. I built the Budget & Shopping Planner module.',
     tags: ['Java', 'JavaFX', 'MySQL'],
-    link: 'https://github.com/tyawaa/IF2050-2026-K02-G03-Nasi-Bergizi-Pajak',
+    link: 'https://github.com/adhsuch/nasi-bergizi-pajak',
   },
   {
     name: 'Image Watermarking',
@@ -86,6 +95,13 @@ export const projects = [
       'A Python tool that embeds binary watermarks into photos using block-level DCT (8×8), then tests how well the mark survives JPEG compression across different quality factors.',
     tags: ['Python', 'DCT', 'Image Processing'],
     link: 'https://github.com/adhsuch/watermarking',
+  },
+  {
+    name: 'For Deeper',
+    description:
+      'A simple browser-style program written in C, built to carry the interactive narrative of our Algorithm & Programming 1 major project.',
+    tags: ['C', 'Makefile'],
+    link: 'https://github.com/adhsuch/Tubes-Algoritma-Pemrograman-1-2026',
   },
   {
     name: 'Personal Portfolio',
