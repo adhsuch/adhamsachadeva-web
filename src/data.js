@@ -3,7 +3,7 @@
 export const profile = {
   name: 'Adham Sachadeva Purwadi',
   role: 'Student at Institut Teknologi Bandung',
-  detail: 'Information Systems & Technology · 4th Semester',
+  detail: 'Information Systems & Technology · 5th Semester',
   tagline:
     'An Information Systems & Technology student who loves programming, product development, and exploring AI / prompt engineering.',
   // Profile photo lives in public/profile.jpg
@@ -39,7 +39,7 @@ export const skills = [
 export const education = [
   {
     school: 'Institut Teknologi Bandung',
-    detail: 'Information Systems & Technology · 4th Semester',
+    detail: 'Information Systems & Technology · 5th Semester',
     period: 'Present',
     current: true,
   },
@@ -61,6 +61,13 @@ export const education = [
 ]
 
 export const projects = [
+  {
+    name: 'Sia',
+    description:
+      'A voice companion for Windows that I built to practice speaking English. Hold a hotkey or say "Sia", and she answers out loud, with memory across sessions, an animated avatar, a desktop pet, and screen or webcam vision only when asked. I tuned the local voice model with latency benchmarks and Whisper re-transcription.',
+    tags: ['Python', 'Qt', 'OpenAI API', 'OpenCV', 'SQLite'],
+    // Private repo, so no link.
+  },
   {
     name: 'LangkahBelajar',
     description:
