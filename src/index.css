@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* Palette: cool periwinkle paper, indigo ink, one courageous ultramarine, one soft lilac. */
+:root {
+  --paper: #eef0fb;
+  --ink: #1c1b3f;
+  --fog: #5e5c86;
+  --line: #d5d6ee;
+  --lilac: #d9d3ff;
+  --ultra: #3b2fe0;
+  --on-ultra: #ffffff;
+  /* Named apart from Tailwind's own --ease-* tokens so neither overrides the other. */
+  --ease-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16152f;
+    --ink: #ecebff;
+    --fog: #a6a4cc;
+    --line: #2e2c55;
+    --lilac: #2a2566;
+    --ultra: #a79dff;
+    --on-ultra: #16152f;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-fog: var(--fog);
+  --color-line: var(--line);
+  --color-lilac: var(--lilac);
+  --color-ultra: var(--ultra);
+  --color-on-ultra: var(--on-ultra);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Soft, rounded terminals on every display heading. */
+  .font-display {
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ultra);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--lilac);
+  }
+}
+
+@layer components {
+  /* The one orchestrated moment: headline words rise in on load. */
+  .rise {
+    display: inline-block;
+    animation: rise 640ms var(--ease-strong) both;
+    animation-delay: calc(var(--i) * 45ms + 80ms);
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.35em);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rise {
+      animation-name: fade;
+      animation-duration: 300ms;
+    }
+    @keyframes fade {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+
+  /* Nav floats over the water, then frosts once the page scrolls. */
+  .nav {
+    transition: background-color 240ms ease, border-color 240ms ease, backdrop-filter 240ms ease;
+    border-bottom: 1px solid transparent;
+  }
+  .nav[data-scrolled="true"] {
+    background-color: color-mix(in oklab, var(--paper) 78%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
+    border-color: var(--line);
+  }
+
+  /* Scroll reveal: once per element, short rise with a strong ease-out. */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 700ms var(--ease-strong), transform 700ms var(--ease-strong);
+    transition-delay: var(--d, 0ms);
+  }
+  [data-reveal][data-shown] {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      transform: none;
+      transition: opacity 300ms ease;
+    }
+  }
+
+  /* Sia "speaking": five bars breathing at different rates. */
+  .voice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    height: 0.6em;
+  }
+  .voice span {
+    width: 0.16em;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--ultra);
+    transform-origin: center;
+    animation: talk calc(900ms + var(--i) * 170ms) var(--ease-move) infinite alternate;
+    animation-delay: calc(var(--i) * -230ms);
+  }
+  @keyframes talk {
+    from {
+      transform: scaleY(0.25);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .voice span {
+      animation: none;
+      transform: scaleY(0.6);
+    }
+  }
+
+  /* Project rows: a soft lilac wash slides in from the left on hover. */
+  .row {
+    position: relative;
+    isolation: isolate;
+  }
+  .row::before {
+    content: "";
+    position: absolute;
+    inset: 0 -1.25rem;
+    z-index: -1;
+    border-radius: 1.75rem;
+    background: var(--lilac);
+    opacity: 0;
+    clip-path: inset(0 100% 0 0 round 1.75rem);
+    transition: clip-path 420ms var(--ease-strong), opacity 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .row:hover::before {
+      opacity: 0.55;
+      clip-path: inset(0 0 0 0 round 1.75rem);
+    }
+  }
+
+  .press {
+    transition: transform 160ms var(--ease-strong), background-color 200ms ease;
+  }
+  .press:active {
+    transform: scale(0.97);
+  }
+
+  .underline-grow {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 220ms var(--ease-strong);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .underline-grow:hover {
+      background-size: 100% 2px;
+    }
+  }
+  .underline-grow:focus-visible {
+    background-size: 100% 2px;
+  }
+}

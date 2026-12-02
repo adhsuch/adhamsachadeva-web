@@ -3,7 +3,8 @@
 export const profile = {
   name: 'Adham Sachadeva Purwadi',
   nickname: 'Saka',
-  detail: 'Information Systems & Technology, ITB · 5th semester',
+  headline: 'I build software for people I can picture using it.',
+  detail: 'Information Systems and Technology at ITB, 5th semester',
   // Profile photo lives in public/profile.jpg
   photo: './profile.jpg',
 }
@@ -11,7 +12,7 @@ export const profile = {
 export const cv = './Adham_Sachadeva_Purwadi_CV.pdf'
 
 export const about = [
-  'I study Information Systems and Technology at Institut Teknologi Bandung. Most of what I build is for people I can picture using it: a learning app for children with ADHD and dyslexia, a marketplace for student tasks, and a voice companion I talk to every day to practice my English.',
+  'So far that has meant a learning app for children with ADHD and dyslexia, a marketplace for student tasks, and a voice companion I talk to every day to practice my English.',
   "Outside class I work in HMIF's career development division and take part in software competitions.",
 ]
 
@@ -37,7 +38,7 @@ export const skills = [
 export const education = [
   {
     school: 'Institut Teknologi Bandung',
-    detail: 'Information Systems & Technology · 5th Semester',
+    detail: 'Information Systems and Technology, 5th semester',
     period: 'Present',
     current: true,
   },
@@ -111,8 +112,8 @@ export const projects = [
   {
     name: 'Personal Portfolio',
     description:
-      'This site. A single-page portfolio built with React, Vite, and the Astryx design system, deployed to GitHub Pages by GitHub Actions on every push.',
-    tags: ['React', 'Vite', 'CI/CD'],
+      'This site. A single-page portfolio built with React, Vite, and Tailwind CSS, deployed to GitHub Pages by GitHub Actions on every push.',
+    tags: ['React', 'Vite', 'Tailwind CSS', 'GitHub Actions'],
     link: 'https://github.com/adhsuch/adhamsachadeva-web',
   },
 ]

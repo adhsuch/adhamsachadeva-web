@@ -8,7 +8,8 @@ Website portofolio pribadi. Dibangun dengan **React + Vite**, di-deploy otomatis
 ## Tech Stack
 
 - React 19 + Vite
-- Astryx design system (`@astryxdesign/core`, tema `neutral`, ikut mode terang/gelap sistem)
+- Tailwind CSS v4 (palet periwinkle, lilac, ultramarine; ikut mode terang/gelap sistem)
+- Font: Fraunces (judul) dan Atkinson Hyperlegible Next (teks)
 - GitHub Actions → GitHub Pages
 
 ## Menjalankan secara lokal
@@ -33,9 +34,10 @@ Artinya: ubah kode → `git push` → website live otomatis ter-update, tanpa up
 
 ```
 src/
-  App.jsx            # seluruh halaman, disusun dari komponen Astryx
+  App.jsx            # seluruh halaman
+  WaterBackground.jsx  # efek air (WebGL caustics) di hero
+  index.css          # token warna, font, dan animasi
   data.js            # semua konten (mudah diedit)
-  astryx-themes.js   # dibuat oleh `npx astryx theme add`, jangan diedit manual
 public/
   profile.jpg   # foto profil
 .github/workflows/deploy.yml   # pipeline CI/CD

@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="22" fill="#0d0e0d"/>
-  <text x="50" y="68" font-family="monospace" font-size="52" font-weight="700"
-        text-anchor="middle" fill="#45d483">A</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    rect { fill: #3b2fe0; }
+    path { stroke: #eef0fb; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #a79dff; }
+      path { stroke: #16152f; }
+    }
+  </style>
+  <rect width="32" height="32" rx="9"/>
+  <path d="M7 13q4.5-5 9 0t9 0M7 20.5q4.5-5 9 0t9 0" fill="none" stroke-width="3" stroke-linecap="round"/>
 </svg>
