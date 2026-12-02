@@ -7,8 +7,8 @@ Website portofolio pribadi. Dibangun dengan **React + Vite**, di-deploy otomatis
 
 ## Tech Stack
 
-- React 18 + Vite
-- CSS (custom, tema dark minimalis emerald)
+- React 19 + Vite
+- Astryx design system (`@astryxdesign/core`, tema `neutral`, ikut mode terang/gelap sistem)
 - GitHub Actions → GitHub Pages
 
 ## Menjalankan secara lokal
@@ -33,10 +33,9 @@ Artinya: ubah kode → `git push` → website live otomatis ter-update, tanpa up
 
 ```
 src/
-  components/   # tiap section: Navbar, Hero, About, Skills, dst.
-  data.js       # semua konten (mudah diedit)
-  useReveal.js  # hook animasi fade-in saat scroll
-  index.css     # styling & tema
+  App.jsx            # seluruh halaman, disusun dari komponen Astryx
+  data.js            # semua konten (mudah diedit)
+  astryx-themes.js   # dibuat oleh `npx astryx theme add`, jangan diedit manual
 public/
   profile.jpg   # foto profil
 .github/workflows/deploy.yml   # pipeline CI/CD

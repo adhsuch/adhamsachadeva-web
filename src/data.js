@@ -2,10 +2,8 @@
 
 export const profile = {
   name: 'Adham Sachadeva Purwadi',
-  role: 'Student at Institut Teknologi Bandung',
-  detail: 'Information Systems & Technology · 5th Semester',
-  tagline:
-    'An Information Systems & Technology student who loves programming, product development, and exploring AI / prompt engineering.',
+  nickname: 'Saka',
+  detail: 'Information Systems & Technology, ITB · 5th semester',
   // Profile photo lives in public/profile.jpg
   photo: './profile.jpg',
 }
@@ -13,8 +11,8 @@ export const profile = {
 export const cv = './Adham_Sachadeva_Purwadi_CV.pdf'
 
 export const about = [
-  "I'm Adham Sachadeva Purwadi, an Information Systems & Technology student at Institut Teknologi Bandung. I enjoy building useful software — from algorithms and desktop apps to web platforms.",
-  'Beyond coding, I am active in campus organizations and love learning new things — especially applying AI and prompt engineering to solve real problems.',
+  'I study Information Systems and Technology at Institut Teknologi Bandung. Most of what I build is for people I can picture using it: a learning app for children with ADHD and dyslexia, a marketplace for student tasks, and a voice companion I talk to every day to practice my English.',
+  "Outside class I work in HMIF's career development division and take part in software competitions.",
 ]
 
 export const skills = [
@@ -24,15 +22,15 @@ export const skills = [
   },
   {
     category: 'Frameworks & Libraries',
-    items: ['React', 'Node.js', 'Express.js', 'JavaFX', 'FastAPI', 'NumPy', 'pandas', 'Matplotlib'],
+    items: ['React', 'Node.js', 'Express.js', 'JavaFX', 'FastAPI', 'Qt', 'NumPy', 'pandas', 'Matplotlib', 'OpenCV'],
   },
   {
     category: 'Databases',
-    items: ['MySQL', 'PostgreSQL', 'Prisma'],
+    items: ['PostgreSQL', 'MySQL', 'SQLite', 'Prisma'],
   },
   {
-    category: 'AI',
-    items: ['Prompt Engineering'],
+    category: 'Tools',
+    items: ['Docker', 'GitHub Actions', 'OpenAI API', 'Prompt Engineering'],
   },
 ]
 
@@ -92,7 +90,7 @@ export const projects = [
   {
     name: 'Nasi Bergizi Pajak',
     description:
-      'A JavaFX desktop app that helps families plan healthier, more budget-friendly meals — family profiles, food budgeting, kitchen inventory, and weekly menus. I built the Budget & Shopping Planner module.',
+      'A JavaFX desktop app that helps families plan healthier, more budget-friendly meals, with family profiles, food budgeting, kitchen inventory, and weekly menus. I built the Budget & Shopping Planner module.',
     tags: ['Java', 'JavaFX', 'MySQL'],
     link: 'https://github.com/adhsuch/nasi-bergizi-pajak',
   },
@@ -113,7 +111,7 @@ export const projects = [
   {
     name: 'Personal Portfolio',
     description:
-      "The site you're looking at — a single-page portfolio built with React + Vite and plain CSS, auto-deployed to GitHub Pages via a GitHub Actions CI/CD pipeline on every push.",
+      'This site. A single-page portfolio built with React, Vite, and the Astryx design system, deployed to GitHub Pages by GitHub Actions on every push.',
     tags: ['React', 'Vite', 'CI/CD'],
     link: 'https://github.com/adhsuch/adhamsachadeva-web',
   },
@@ -124,7 +122,7 @@ export const organizations = [
     role: 'Career Development Staff',
     org: 'HMIF ITB',
     period: '2026 / 2027',
-    desc: 'Supporting members’ career readiness — curating internship and job opportunities, building industry connections, and helping run career-prep events such as company sessions, CV and interview workshops, and sharing sessions with alumni and professionals.',
+    desc: 'I help HMIF members get ready for their careers: collecting internship and job openings, building contacts with companies, and helping run company sessions, CV and interview workshops, and sharing sessions with alumni.',
   },
   {
     role: 'Sponsorship Division',
