@@ -59,8 +59,10 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
+  /* Solid ultramarine so a selection never blends into the lilac/indigo surfaces. */
   ::selection {
-    background: var(--lilac);
+    background: var(--ultra);
+    color: var(--on-ultra);
   }
 }
 
