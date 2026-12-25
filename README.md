@@ -3,13 +3,15 @@
 Website portofolio pribadi. Dibangun dengan **React + Vite**, di-deploy otomatis ke
 **GitHub Pages** menggunakan **GitHub Actions** (CI/CD pipeline).
 
-🔗 **Live:** _(diisi setelah deploy)_
+🔗 **Live:** https://adhsuch.github.io/adhamsachadeva-web/
 
 ## Tech Stack
 
 - React 19 + Vite
-- Tailwind CSS v4 (palet periwinkle, lilac, ultramarine; ikut mode terang/gelap sistem)
-- Font: Fraunces (judul) dan Atkinson Hyperlegible Next (teks)
+- Tailwind CSS v4 (hitam dan putih, satu aksen oranye khusus untuk tombol Download CV)
+- Font: Hanken Grotesk
+- Lenis untuk scroll halus
+- Partikel cakrawala di bagian Kontak: port WebGL dari Structure Flow, [ThreeUI](https://github.com/MengTo/threeui) (MIT, Meng To)
 - GitHub Actions → GitHub Pages
 
 ## Menjalankan secara lokal
@@ -34,11 +36,14 @@ Artinya: ubah kode → `git push` → website live otomatis ter-update, tanpa up
 
 ```
 src/
-  App.jsx            # seluruh halaman
-  WaterBackground.jsx  # efek air (WebGL caustics) di hero
-  index.css          # token warna, font, dan animasi
-  data.js            # semua konten (mudah diedit)
+  App.jsx       # hero, About, Experience, Contact
+  Projects.jsx  # galeri proyek dan daftar proyek lainnya
+  ShipDeck.jsx  # demo tata letak kapal di dalam galeri
+  Horizon.jsx   # partikel WebGL di bagian Kontak
+  index.css     # token warna, font, dan animasi
+  data.js       # semua konten (mudah diedit)
 public/
-  profile.jpg   # foto profil
+  photos/       # foto hero dan About
+  work/         # screenshot proyek
 .github/workflows/deploy.yml   # pipeline CI/CD
 ```

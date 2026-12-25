@@ -1,199 +1,377 @@
 @import "tailwindcss";
 
-/* Palette: cool periwinkle paper, indigo ink, one courageous ultramarine, one soft lilac. */
-:root {
-  --paper: #eef0fb;
-  --ink: #1c1b3f;
-  --fog: #5e5c86;
-  --line: #d5d6ee;
-  --lilac: #d9d3ff;
-  --ultra: #3b2fe0;
-  --on-ultra: #ffffff;
-  /* Named apart from Tailwind's own --ease-* tokens so neither overrides the other. */
-  --ease-strong: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #16152f;
-    --ink: #ecebff;
-    --fog: #a6a4cc;
-    --line: #2e2c55;
-    --lilac: #2a2566;
-    --ultra: #a79dff;
-    --on-ultra: #16152f;
-    color-scheme: dark;
-  }
-}
-
-@theme inline {
-  --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-fog: var(--fog);
-  --color-line: var(--line);
-  --color-lilac: var(--lilac);
-  --color-ultra: var(--ultra);
-  --color-on-ultra: var(--on-ultra);
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+/*
+  Everything is taken from one photo: a dark night, a white reflective collar and a
+  small orange patch. --color-patch marks one thing only: the CV.
+*/
+@theme static {
+  --color-ink: #080808;
+  --color-paper: #f2f2f0;
+  --color-mute: #a8a8a5;
+  --color-line: #3a3a39;
+  --color-patch: #f08a24;
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
 }
 
 @layer base {
   html {
-    background: var(--paper);
-    color: var(--ink);
-    scroll-behavior: smooth;
+    background: var(--color-ink);
+    color-scheme: dark;
+    scrollbar-color: var(--color-line) var(--color-ink);
   }
   body {
+    color: var(--color-paper);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  /* Soft, rounded terminals on every display heading. */
-  .font-display {
-    font-variation-settings: "SOFT" 100, "WONK" 0;
-  }
   :focus-visible {
-    outline: 2px solid var(--ultra);
-    outline-offset: 3px;
-    border-radius: 6px;
+    outline: 2px solid var(--color-paper);
+    outline-offset: 4px;
+    border-radius: 4px;
   }
-  /* Solid ultramarine so a selection never blends into the lilac/indigo surfaces. */
+  p {
+    text-wrap: pretty;
+  }
   ::selection {
-    background: var(--ultra);
-    color: var(--on-ultra);
+    background: var(--color-paper);
+    color: var(--color-ink);
   }
 }
 
 @layer components {
-  /* The one orchestrated moment: headline words rise in on load. */
-  .rise {
-    display: inline-block;
-    animation: rise 640ms var(--ease-strong) both;
-    animation-delay: calc(var(--i) * 45ms + 80ms);
+  .display {
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
   }
-  @keyframes rise {
+
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    height: 100svh;
+    min-height: 38rem;
+    max-height: 64rem;
+  }
+
+  /* Back to front: the drifting name, the portrait that hides part of it, the copy. */
+  .name {
+    position: absolute;
+    z-index: -2;
+    top: 11%;
+    left: 0;
+    display: flex;
+    /* The height cap keeps the name clear of the headline on short laptops. */
+    font-size: clamp(8rem, min(23vw, 36svh), 25rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    /* Stroke first, then fill over it, so overlapping glyph contours stay hidden. */
+    color: var(--color-ink);
+    -webkit-text-stroke: 3px #6f6f6d;
+    paint-order: stroke fill;
+    animation: drift 110s linear infinite;
+  }
+  .name span {
+    padding-right: 0.28em;
+  }
+  @keyframes drift {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .portrait {
+    position: absolute;
+    z-index: -1;
+    bottom: 0;
+    left: max(1rem, 50% - 43rem);
+    width: auto;
+    max-width: none;
+    height: 89%;
+    mask-image: linear-gradient(#000 82%, transparent);
+    animation: flash 1100ms cubic-bezier(0.23, 1, 0.32, 1) 150ms backwards;
+  }
+  /* The one entrance: the camera flash reaching the jacket. */
+  @keyframes flash {
     from {
-      opacity: 0;
-      transform: translateY(0.35em);
+      filter: brightness(0.12);
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .rise {
-      animation-name: fade;
-      animation-duration: 300ms;
+
+  .copy {
+    position: absolute;
+    bottom: 8%;
+    left: max(52%, 50% + 1rem);
+    width: min(37rem, 44%);
+  }
+
+  @media (max-width: 63.99rem) {
+    .hero {
+      max-height: 54rem;
     }
-    @keyframes fade {
-      from {
-        opacity: 0;
+    .name {
+      top: 6.5rem;
+    }
+    .portrait {
+      top: 5rem;
+      bottom: auto;
+      left: 50%;
+      height: min(62%, 38rem);
+      translate: -40% 0;
+      mask-image: linear-gradient(#000 48%, transparent 84%);
+    }
+    .copy {
+      inset: auto 1.5rem 1.75rem;
+      width: auto;
+    }
+  }
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .copy {
+      inset-inline: 3rem;
+    }
+  }
+  /* On the smallest phones, keep the bright collar out from behind the headline. */
+  @media (max-width: 22.49rem) {
+    .portrait {
+      height: 44%;
+    }
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 48rem) {
+    .wrap {
+      padding-inline: 3rem;
+    }
+  }
+  .section {
+    padding-block: clamp(5rem, 10vw, 9rem);
+  }
+  #projects {
+    scroll-margin-top: -3.5rem;
+  }
+  #about,
+  #experience {
+    scroll-margin-top: 4rem;
+  }
+  .section + .section {
+    padding-top: 0;
+  }
+  .heading {
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  }
+
+  /* Native scroll snapping gives swipe, trackpad and momentum for free. */
+  .strip {
+    --slide: min(84vw, 100svh, 66rem);
+    display: flex;
+    gap: clamp(0.75rem, 2vw, 2rem);
+    margin-block: 2.5rem;
+    padding-inline: calc(50% - var(--slide) / 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .strip:focus-visible {
+    outline-offset: -2px;
+  }
+  .slide {
+    flex: none;
+    width: var(--slide);
+    aspect-ratio: 2;
+    overflow: hidden;
+    scroll-snap-align: center;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    opacity: 0.35;
+    transition: opacity 300ms ease;
+  }
+  .slide[data-active="false"] {
+    cursor: pointer;
+  }
+  .slide[data-active="true"] {
+    opacity: 1;
+  }
+  @media (max-width: 47.99rem) {
+    .slide {
+      aspect-ratio: 4 / 3;
+    }
+  }
+  .outline-name {
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    -webkit-text-stroke: 3px #6f6f6d;
+    paint-order: stroke fill;
+  }
+  .caption {
+    grid-area: 1 / 1;
+    display: grid;
+    align-content: start;
+    gap: 1.25rem 4rem;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .caption[data-active="true"] {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 250ms ease;
+  }
+  @media (min-width: 64rem) {
+    .caption {
+      grid-template-columns: 2fr 3fr;
+    }
+  }
+  .vehicle {
+    transition: transform 700ms cubic-bezier(0.77, 0, 0.175, 1), opacity 300ms ease;
+  }
+  .toggle {
+    min-height: 2.75rem;
+    padding: 0 0.9rem;
+    border-radius: 8px;
+    color: var(--color-mute);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .toggle[aria-pressed="true"] {
+    background: var(--color-line);
+    color: var(--color-paper);
+  }
+
+  .lit {
+    max-width: 34ch;
+    font-size: clamp(1.5rem, 2.7vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+  .lit + .lit {
+    margin-top: 1.25em;
+  }
+  /* Where scroll timelines are missing, the text is simply fully lit. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lit {
+        view-timeline: --lit;
+      }
+      .lit span {
+        animation: light linear both;
+        animation-timeline: --lit;
+        animation-range: cover calc(12% + var(--at) * 30%) cover calc(20% + var(--at) * 30%);
       }
     }
   }
-
-  /* Nav floats over the water, then frosts once the page scrolls. */
-  .nav {
-    transition: background-color 240ms ease, border-color 240ms ease, backdrop-filter 240ms ease;
-    border-bottom: 1px solid transparent;
-  }
-  .nav[data-scrolled="true"] {
-    background-color: color-mix(in oklab, var(--paper) 78%, transparent);
-    backdrop-filter: blur(14px) saturate(1.4);
-    border-color: var(--line);
-  }
-
-  /* Scroll reveal: once per element, short rise with a strong ease-out. */
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 700ms var(--ease-strong), transform 700ms var(--ease-strong);
-    transition-delay: var(--d, 0ms);
-  }
-  [data-reveal][data-shown] {
-    opacity: 1;
-    transform: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    [data-reveal] {
-      transform: none;
-      transition: opacity 300ms ease;
-    }
-  }
-
-  /* Sia "speaking": five bars breathing at different rates. */
-  .voice {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.28rem;
-    height: 0.6em;
-  }
-  .voice span {
-    width: 0.16em;
-    height: 100%;
-    border-radius: 999px;
-    background: var(--ultra);
-    transform-origin: center;
-    animation: talk calc(900ms + var(--i) * 170ms) var(--ease-move) infinite alternate;
-    animation-delay: calc(var(--i) * -230ms);
-  }
-  @keyframes talk {
+  @keyframes light {
     from {
-      transform: scaleY(0.25);
-    }
-    to {
-      transform: scaleY(1);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .voice span {
-      animation: none;
-      transform: scaleY(0.6);
+      color: #757573;
     }
   }
 
-  /* Project rows: a soft lilac wash slides in from the left on hover. */
-  .row {
+  .contact {
     position: relative;
     isolation: isolate;
+    overflow: clip;
+    padding-block: clamp(4rem, 8vw, 8rem) 20rem;
   }
-  .row::before {
-    content: "";
+  .horizon {
     position: absolute;
-    inset: 0 -1.25rem;
     z-index: -1;
-    border-radius: 1.75rem;
-    background: var(--lilac);
-    opacity: 0;
-    clip-path: inset(0 100% 0 0 round 1.75rem);
-    transition: clip-path 420ms var(--ease-strong), opacity 200ms ease;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .row:hover::before {
-      opacity: 0.55;
-      clip-path: inset(0 0 0 0 round 1.75rem);
-    }
+    inset: auto 0 0;
+    width: 100%;
+    height: 34rem;
   }
 
-  .press {
-    transition: transform 160ms var(--ease-strong), background-color 200ms ease;
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0 1.35rem;
+    border-radius: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease, border-color 180ms ease;
   }
-  .press:active {
+  .button:active {
     transform: scale(0.97);
   }
-
-  .underline-grow {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 2px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 220ms var(--ease-strong);
+  .cv {
+    background: var(--color-patch);
+    color: var(--color-ink);
+    font-weight: 700;
   }
+  .quiet {
+    border: 1px solid var(--color-line);
+    background: var(--color-ink);
+  }
+  .arrow {
+    width: 3.25rem;
+    padding: 0;
+    cursor: pointer;
+  }
+  .arrow[aria-disabled="true"] {
+    color: #6f6f6d;
+    cursor: default;
+  }
+  .textlink {
+    display: inline-block;
+    padding-block: 0.65rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #6f6f6d;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 180ms ease;
+  }
+  .navlink {
+    padding-block: 0.75rem;
+    color: var(--color-mute);
+    transition: color 180ms ease;
+  }
+
   @media (hover: hover) and (pointer: fine) {
-    .underline-grow:hover {
-      background-size: 100% 2px;
+    .cv:hover {
+      background: #f79d43;
+    }
+    .quiet:hover {
+      border-color: var(--color-mute);
+    }
+    .textlink:hover {
+      text-decoration-color: currentColor;
+    }
+    .slide[data-active="false"]:hover {
+      opacity: 0.55;
+    }
+    .navlink:hover {
+      color: var(--color-paper);
     }
   }
-  .underline-grow:focus-visible {
-    background-size: 100% 2px;
+
+  @media (prefers-reduced-motion: reduce) {
+    .name,
+    .portrait {
+      animation: none;
+    }
+    .button,
+    .vehicle {
+      transition: none;
+    }
+    .strip {
+      scroll-behavior: auto;
+    }
   }
 }
